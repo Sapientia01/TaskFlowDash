@@ -121,9 +121,9 @@ export function Sidebar({ isOpen, onClose, isMobile }: SidebarProps) {
               
               return (
                 <Link key={item.name} href={item.href}>
-                  <a
+                  <div
                     className={cn(
-                      "flex items-center space-x-3 px-4 py-3 rounded-xl font-medium transition-all",
+                      "flex items-center space-x-3 px-4 py-3 rounded-xl font-medium transition-all cursor-pointer",
                       isActive
                         ? "bg-white/10 text-white backdrop-blur-sm"
                         : "text-white/70 hover:text-white hover:bg-white/5"
@@ -142,7 +142,7 @@ export function Sidebar({ isOpen, onClose, isMobile }: SidebarProps) {
                         {completedTasks}
                       </span>
                     )}
-                  </a>
+                  </div>
                 </Link>
               );
             })}

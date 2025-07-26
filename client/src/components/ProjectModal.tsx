@@ -5,6 +5,7 @@ import { insertProjectSchema } from "@shared/schema";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { apiRequest } from "@/lib/queryClient";
 import { useToast } from "@/hooks/use-toast";
+import { DatePicker } from "@/components/DatePicker";
 import {
   Dialog,
   DialogContent,
@@ -50,6 +51,9 @@ export function ProjectModal({ isOpen, onClose }: ProjectModalProps) {
   const { toast } = useToast();
   const queryClient = useQueryClient();
 
+  const [startDate, setStartDate] = useState<Date>();
+  const [dueDate, setDueDate] = useState<Date>();
+
   const form = useForm({
     resolver: zodResolver(insertProjectSchema),
     defaultValues: {
@@ -88,7 +92,12 @@ export function ProjectModal({ isOpen, onClose }: ProjectModalProps) {
   });
 
   const onSubmit = (data: any) => {
-    createProjectMutation.mutate(data);
+    const submitData = {
+      ...data,
+      startDate: startDate ? startDate.toISOString().split('T')[0] : "",
+      dueDate: dueDate ? dueDate.toISOString().split('T')[0] : "",
+    };
+    createProjectMutation.mutate(submitData);
   };
 
   return (
@@ -174,41 +183,25 @@ export function ProjectModal({ isOpen, onClose }: ProjectModalProps) {
             />
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-              <FormField
-                control={form.control}
-                name="startDate"
-                render={({ field }) => (
-                  <FormItem>
-                    <FormLabel className="text-white/80">Start Date</FormLabel>
-                    <FormControl>
-                      <Input
-                        {...field}
-                        type="date"
-                        className="glass-morphism bg-transparent text-white border-white/20 focus:border-indigo-500"
-                      />
-                    </FormControl>
-                    <FormMessage />
-                  </FormItem>
-                )}
-              />
+              <div>
+                <Label className="text-white/80 text-sm font-medium">Start Date</Label>
+                <DatePicker
+                  date={startDate}
+                  onDateChange={setStartDate}
+                  placeholder="Select start date"
+                  className="mt-2"
+                />
+              </div>
 
-              <FormField
-                control={form.control}
-                name="dueDate"
-                render={({ field }) => (
-                  <FormItem>
-                    <FormLabel className="text-white/80">Due Date</FormLabel>
-                    <FormControl>
-                      <Input
-                        {...field}
-                        type="date"
-                        className="glass-morphism bg-transparent text-white border-white/20 focus:border-indigo-500"
-                      />
-                    </FormControl>
-                    <FormMessage />
-                  </FormItem>
-                )}
-              />
+              <div>
+                <Label className="text-white/80 text-sm font-medium">Due Date</Label>
+                <DatePicker
+                  date={dueDate}
+                  onDateChange={setDueDate}
+                  placeholder="Select due date"
+                  className="mt-2"
+                />
+              </div>
             </div>
 
             <FormField

@@ -20,6 +20,14 @@ export default function Projects() {
     project.description?.toLowerCase().includes(searchQuery.toLowerCase())
   );
 
+  // Fetch tasks for all projects at once to avoid hooks in map
+  const projectTasksQueries = filteredProjects.map(project => 
+    useQuery<Task[]>({
+      queryKey: ["/api/projects", project.id, "tasks"],
+      enabled: !!project.id,
+    })
+  );
+
   return (
     <div className="p-6 space-y-6">
       {/* Header */}
@@ -62,11 +70,8 @@ export default function Projects() {
       {/* Projects Grid */}
       <div className="space-y-4">
         {filteredProjects.length > 0 ? (
-          filteredProjects.map((project) => {
-            const { data: tasks = [] } = useQuery<Task[]>({
-              queryKey: ["/api/projects", project.id, "tasks"],
-              enabled: !!project.id,
-            });
+          filteredProjects.map((project, index) => {
+            const tasks = projectTasksQueries[index]?.data || [];
             
             return (
               <ProjectCard
