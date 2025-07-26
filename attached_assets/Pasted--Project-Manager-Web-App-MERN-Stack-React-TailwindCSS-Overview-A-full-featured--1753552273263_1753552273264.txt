@@ -1,0 +1,122 @@
+# 🚀 Project Manager Web App (MERN Stack – React + TailwindCSS)
+
+## **Overview**
+A full-featured, modern project management tool for individuals and teams, designed with productivity, collaboration, and personal focus in mind.
+
+---
+
+## **Core Features**
+
+### 🧩 UI/Design
+- **Design Style**:
+  - Glassmorphism / Neumorphism
+  - Light & Dark Mode toggle (default: dark, saved in localStorage)
+- **Responsiveness**:
+  - Mobile-first layout
+  - Collapsible sidebar
+  - Smooth animations and transitions
+- **Visual Enhancements**:
+  - Overdue tasks/projects: Red border + “Overdue” badge + warning icon
+  - Calendar view (day/week/month) and interactive Gantt-style timeline
+  - File previews (images/PDFs) + download support
+
+---
+
+### ✅ Projects & Task Management
+- **Projects**:
+  - Add / Edit / Delete / Complete
+  - Set start & due dates (calendar picker)
+  - Assign categories (user-defined)
+  - Attach multiple file types (PDFs, images, etc.)
+  - Notes section with rich text formatting (headings, lists, code blocks)
+- **Subtasks**:
+  - Add / Edit / Delete / Complete
+  - Nested under each project
+  - Checkbox for completion
+  - Priority levels (Low/Medium/High) with color tags
+  - Overdue detection (red highlight)
+
+---
+
+### 📅 Calendar View
+- Timeline of all project activities and due dates
+- Color-coded events by project status
+- Gantt-style horizontal layout *(future enhancement)*
+
+---
+
+### 🔍 Search & Filters
+- Search projects by title or content
+- Filter by:
+  - Status (active, completed, overdue)
+  - Priority
+  - Category
+  - Deadline range
+  - Tags
+
+---
+
+### 📊 Project Analytics Dashboard
+- Charts & graphs (Chart.js or Recharts):
+  - Task completion rates (daily/weekly/monthly/yearly)
+  - Overdue vs completed trends
+  - Long vs short-duration project reports
+- Project summary metrics:
+  - Completed / Active / Overdue
+- Sort & group by timeframes
+
+---
+
+### 🧠 Focus Mode
+- Distraction blocking UI
+- Limited attempts to cancel focus mode
+- Triggered punishment for overdue streaks (e.g., enforced lock period or cooldown)
+- Timer (Pomodoro or custom)
+- Optional motivational feedback
+
+---
+
+### 🔔 Notifications & Alarms
+- Local/in-app reminders for:
+  - Due soon
+  - Overdue
+  - Focus mode start/end
+- Future: Email or push notifications (via backend or 3rd-party service)
+
+---
+
+### 👥 Multi-User Collaboration
+- Invite collaborators to projects
+- Role-based access: View / Edit / Admin
+- Real-time updates (via socket.io or polling)
+- Activity history log per user/project *(optional)*
+
+---
+
+### 💾 Import / Export
+- Export project data to JSON
+- Import JSON to recreate project structures
+- Backup/download feature for user data
+
+---
+
+### ⚙️ Technical Stack
+- **Frontend**: React + TailwindCSS
+- **Backend**: Node.js + Express
+- **Database**: MongoDB
+- **State Management**: Context API or Redux (as needed)
+- **Libraries**:
+  - Date-fns (date handling)
+  - Chart.js or Recharts (analytics)
+  - React Router
+  - Socket.io (for collaboration - optional)
+- **Storage**: localStorage (for theme/settings) + backend DB (for all user data)
+
+---
+
+### ✨ Enhancements (Optional/Future)
+- Drag-and-drop task ordering (React Beautiful DnD)
+- Trash bin (undo deletions)
+- Keyboard shortcuts (e.g., Ctrl+S to save)
+- PWA support for offline access
+- Mobile app version
